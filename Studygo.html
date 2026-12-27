@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studygo</title>
+<meta name="claude:search" content="مكتبة فيديو تعليمية بالعربية تشبه يوتيوب. تضيف ملفات الدروس وتصنفها حسب المادة، ثم تبحث عنها وتشغلها.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#12302b;--soft:#55706a;--line:#d3e0dc;--acc:#0f6b57;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1c19;--card:#172a26;--ink:#e6f1ee;--soft:#9bb5ae;--line:#2b443e;--acc:#5fd0b3;--on:#08211b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1c19;--card:#172a26;--ink:#e6f1ee;--soft:#9bb5ae;--line:#2b443e;--acc:#5fd0b3;--on:#08211b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif}
+main{max-width:960px;margin:auto;padding:20px 16px}
+h1{margin:0;font-size:2.2rem;font-weight:800;color:var(--acc)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%}
+button{cursor:pointer}
+.main{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:700}
+form,.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+form{border-bottom:1px solid var(--line);padding-bottom:16px}
+.bar input{flex:1}
+video{width:100%;max-height:60vh;background:#000;border-radius:10px}
+ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+li div{display:flex;gap:8px}
+small{color:var(--soft)}
+#next{max-height:260px;overflow:auto;padding:0;list-style-position:inside}
+#next li{display:list-item;padding:0;border:0;background:none;margin-bottom:6px;overflow:visible}
+#next button{width:calc(100% - 2.5em);text-align:start}
+#next [aria-current=true]{background:var(--acc);color:var(--on);font-weight:700}
+.pick{flex:1 1 240px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:16/9;padding:12px;text-align:center;font-weight:700;border:2px dashed var(--acc);border-radius:16px;background:var(--bg) center/cover;overflow:hidden}
+.pick::before{content:'\2B06';font-size:2rem;color:var(--acc)}
+.pick::after{content:attr(data-name);font-weight:400;color:var(--soft);overflow-wrap:anywhere}
+.pick:focus-within{outline:3px solid #e6a92e}
+form .pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick.shot{color:#fff;text-shadow:0 1px 4px #000;justify-content:flex-end}
+.pick.shot::before{display:none}
+.pick.shot::after{color:#fff}
+.th{width:calc(100% + 28px);margin:0 -14px;aspect-ratio:16/9;object-fit:cover;cursor:pointer}
+li[style]:has(.th)::before{display:none}
+header{background:linear-gradient(135deg,#0b4f41,#127a63);color:#fff;border-radius:20px;padding:28px 24px}
+header h1{color:#fff;font-size:3rem;line-height:1.2}
+header p{margin:4px 0 0;opacity:.9}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px #0001}
+form input,form select{flex:1 1 200px;background:var(--bg)}
+form button{flex:1 1 100%;padding:11px}
+input,select,button{border-radius:12px}
+.bar input{border-radius:99px;padding-inline:20px}
+button:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid #e6a92e;outline-offset:2px}
+ul{gap:18px}
+li{border-radius:16px;overflow:hidden;padding:0 14px 14px}
+li[style]::before{content:'▶';direction:ltr;display:grid;place-items:center;aspect-ratio:16/9;margin:0 -14px;font-size:2.4rem;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 55% 32%),hsl(var(--h) 60% 48%))}
+li strong{font-size:1.15rem}
+li div button:first-child{flex:1}
+li:not([style]){grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);color:var(--soft)}
+[hidden]{display:none!important}
+main{max-width:1200px;padding:12px}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.top b{font-size:1.8rem;color:var(--acc)}.top input{flex:1 1 180px;border-radius:99px}
+.wrap{display:flex;gap:16px;align-items:flex-start}
+nav{display:flex;flex-direction:column;gap:4px;width:150px;flex:none}
+nav button{border:0;background:none;text-align:start}
+nav [aria-current=true]{background:var(--card);font-weight:800;color:var(--acc)}
+.body{flex:1;min-width:0}
+#watch{display:flex;flex-wrap:wrap;gap:16px}#watch>div{flex:3 1 420px;min-width:0}#watch>aside{flex:1 1 220px}
+#next li{display:block;margin-bottom:8px}#next button{width:100%}
+dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(560px,94vw);padding:0}
+dialog form{margin:0;border:0;box-shadow:none}
+#login{max-width:360px;margin:12vh auto;flex-direction:column}
+#login input{flex:none}
+.cm{border-bottom:1px solid var(--line);padding:6px 0}
+@media(max-width:700px){.wrap{display:block}nav{flex-direction:row;overflow-x:auto;width:auto}nav button{flex:none}}
+body{background:radial-gradient(circle at 80% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 45%),var(--bg) fixed}
+#login{margin-top:8vh;padding:32px 24px;border-radius:24px;box-shadow:0 20px 60px #0003;text-align:center}
+#login h1{font-size:3.5rem;line-height:1.2}
+li[style]{transition:transform .15s,box-shadow .15s}
+li[style]:hover{transform:translateY(-4px);box-shadow:0 14px 30px #0003}
+@media(prefers-reduced-motion:reduce){li[style]{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<select id="lang" aria-label="Language"></select>
+<form id="login"><h1>Studygo</h1><p>سجّل دخولك لتشاهد وتنشر الدروس.</p>
+<input id="au" placeholder="اسمك" required aria-label="اسمك">
+<button class="main">ادخل</button><small>دخول محلي على هذا الجهاز، بدون كلمة مرور.</small></form>
+<div id="app" hidden>
+<div class="top"><b>Studygo</b><input id="q" type="search" placeholder="ابحث" aria-label="بحث"><button id="add" class="main">＋ رفع</button><button id="out">خروج</button></div>
+<p id="msg" role="status"></p>
+<div class="wrap"><nav id="nav"></nav><div class="body">
+<section id="watch" hidden><div><video id="vid" controls playsinline></video><h2 id="now"></h2><p id="by"></p>
+<button id="like"></button> <button id="sub"></button> <button id="later"></button>
+<h3>التعليقات</h3><form id="cf"><input id="ct" placeholder="أضف تعليقاً" required aria-label="تعليق"><button>نشر</button></form><div id="cms"></div></div>
+<aside><h3>التالي</h3><ol id="next" style="padding:0"></ol></aside></section>
+<section id="you" hidden><form id="chf"><input id="cn" placeholder="اسم قناتك" required aria-label="اسم قناتك"><button class="main">احفظ اسم القناة</button></form><p id="stats"></p><div id="tabs" style="display:flex;flex-wrap:wrap;gap:6px"></div></section>
+<ul id="list"></ul>
+</div></div>
+<dialog id="dlg"><form id="f">
+<input id="t" placeholder="عنوان الدرس" required aria-label="عنوان الدرس">
+<input id="pl" placeholder="قائمة التشغيل (اختياري)" aria-label="قائمة التشغيل">
+<label class="pick" data-name="اضغط أو اسحب الفيديو هنا"><input id="v" type="file" accept="video/*" required aria-label="ملف الفيديو"></label>
+<label class="pick" data-name="اضغط أو اسحب الصورة هنا"><input id="p" type="file" accept="image/*" aria-label="صورة الغلاف"></label>
+<button class="main">انشر الدرس</button><button type="button" id="close">إلغاء</button></form></dialog>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let db=null,items=[],url=null,cur=null,view='الرئيسية',me=null;
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function draw(src,w,h){
+  const c=document.createElement('canvas');c.width=640;c.height=360;
+  const k=Math.max(640/w,360/h);
+  c.getContext('2d').drawImage(src,(640-w*k)/2,(360-h*k)/2,w*k,h*k);
+  return c.toDataURL('image/jpeg',.8);
+}
+function makeThumb(pic,video){
+  return new Promise(done=>{
+    const u=URL.createObjectURL(pic||video),m=pic?new Image():document.createElement('video');
+    const end=t=>{clearTimeout(timer);URL.revokeObjectURL(u);done(t)};
+    const timer=setTimeout(()=>end(null),8000);
+    const grab=()=>{try{end(draw(m,m.videoWidth||m.naturalWidth,m.videoHeight||m.naturalHeight))}catch(e){end(null)}};
+    m.onerror=()=>end(null);
+    if(pic)m.onload=grab;
+    else{m.muted=true;m.playsInline=true;m.preload='auto';m.onloadeddata=()=>{m.currentTime=Math.min(2,(m.duration||0)/3)||0.1};m.onseeked=grab}
+    m.src=u;
+  });
+}
+const save=i=>{try{const t=db.transaction('v','readwrite');t.objectStore('v').put(i);t.onabort=fail}catch(x){fail()}};
+const fail=()=>$('msg').textContent='تعذّر الحفظ في المتصفح، والتغيير باقٍ لهذه الجلسة فقط.';
+const by=i=>i.channel||i.author||'';
+let tab='فيديوهاتي',u={h:[],l:[],s:[]};
+const keep=()=>{try{localStorage.setItem('u:'+me[0],JSON.stringify(u))}catch(x){}};
+const flip=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[v,...a];
+const picks={'فيديوهاتي':i=>mine(i),'السجل':i=>u.h.includes(i.id),'المشاهدة لاحقاً':i=>u.l.includes(i.id),'أعجبني':i=>liked(i),'قوائم التشغيل':i=>mine(i)&&!!i.playlist};
+const mine=i=>i.author===me[0];
+const liked=i=>(i.likes||[]).includes(me.join('|'));
+function go(v){view=v;cur=null;$('vid').pause();render()}
+function render(){
+  $('nav').replaceChildren(...['الرئيسية','اشتراكاتي','أنت'].map(n=>{const b=el('button',n);b.setAttribute('aria-current',n===view);b.onclick=()=>go(n);return b}));
+  $('watch').hidden=!cur;$('list').hidden=!!cur;
+  if(cur)return watch();
+  const q=$('q').value.trim();
+  const shown=items.filter(i=>[i.title,i.channel,i.author,i.playlist].join(' ').includes(q)&&(q||view==='الرئيسية'||(view==='أنت'?picks[tab](i):u.s.includes(by(i)))));
+  $('you').hidden=view!=='أنت'||!!q;
+  if(view==='أنت'){
+    $('cn').value=me[1]||'';
+    const m=items.filter(mine);
+    $('stats').textContent=m.length+' فيديو، '+m.reduce((n,i)=>n+(i.views||0),0)+' مشاهدة';
+    $('tabs').replaceChildren(...Object.keys(picks).map(n=>{const b=el('button',n,n===tab?'main':'');b.onclick=()=>{tab=n;render()};return b}));
+    if(tab==='السجل')shown.sort((a,b)=>u.h.indexOf(a.id)-u.h.indexOf(b.id));
+    if(tab==='قوائم التشغيل')shown.sort((a,b)=>a.playlist.localeCompare(b.playlist));
+  }
+  $('list').replaceChildren(...shown.map(i=>{
+    const li=el('li',''),play=el('button','شاهد','main'),row=el('div','');
+    li.style.setProperty('--h',Number(String(i.id).slice(0,13))%360);
+    play.onclick=()=>start(i);row.append(play);
+    if(mine(i)){const d=el('button','احذف');d.onclick=()=>{if(!d.dataset.ok){d.dataset.ok=1;d.textContent='تأكيد الحذف';return}items=items.filter(x=>x!==i);try{db.transaction('v','readwrite').objectStore('v').delete(i.id)}catch(x){}render()};row.append(d)}
+    const c=el('button',by(i));c.onclick=()=>{$('q').value=by(i);render()};
+    li.append(el('strong',i.title),c,el('small',(i.views||0)+' مشاهدة'),row);
+    if(i.thumb){const m=new Image();m.src=i.thumb;m.alt='';m.className='th';m.onclick=play.onclick;li.prepend(m)}
+    return li;
+  }));
+  if(!shown.length)$('list').append(el('li','لا يوجد شيء هنا بعد.'));
+}
+function watch(){
+  $('now').textContent=cur.title;$('by').textContent=by(cur)+' | '+(cur.views||0)+' مشاهدة';
+  $('like').textContent=(liked(cur)?'♥ أعجبك ':'♡ إعجاب ')+(cur.likes||[]).length;
+  $('sub').textContent=u.s.includes(by(cur))?'مشترك ✓':'اشترك';
+  $('later').textContent=u.l.includes(cur.id)?'محفوظ للاحقاً ✓':'المشاهدة لاحقاً';
+  $('cms').replaceChildren(...(cur.comments||[]).map(c=>el('div',c,'cm')));
+  $('next').replaceChildren(...queue().map(x=>{const li=el('li',''),b=el('button',x.title,x===cur?'main':'');b.onclick=()=>start(x);li.append(b);return li}));
+}
+function queue(){
+  const l=cur.playlist?items.filter(x=>x.playlist===cur.playlist&&x.author===cur.author).reverse():items.filter(x=>x.author===cur.author).reverse();
+  return l;
+}
+function start(i){
+  cur=i;i.views=(i.views||0)+1;save(i);u.h=[i.id,...u.h.filter(x=>x!==i.id)];keep();
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(i.file);$('vid').src=url;render();scrollTo(0,0);$('vid').play().catch(()=>{});
+}
+$('vid').onended=()=>{if(!cur)return;const l=queue(),n=l[l.indexOf(cur)+1];if(n)start(n)};
+$('like').onclick=()=>{const k=me.join('|');cur.likes=liked(cur)?cur.likes.filter(x=>x!==k):[...(cur.likes||[]),k];save(cur);watch()};
+$('cf').onsubmit=e=>{e.preventDefault();const t=$('ct').value.trim();if(!t)return;cur.comments=[...(cur.comments||[]),me[0]+': '+t];save(cur);$('cf').reset();watch()};
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const i={id:Date.now()+'',title:$('t').value.trim(),playlist:$('pl').value.trim(),author:me[0],channel:me[1]||me[0],file:$('v').files[0]},pic=$('p').files[0];
+  if(!i.title||!i.file)return;
+  $('dlg').close();$('f').reset();$('msg').textContent='جارٍ نشر الدرس…';
+  i.thumb=await makeThumb(pic,i.file);
+  items.unshift(i);$('msg').textContent='';save(i);tab='فيديوهاتي';go('أنت');
+};
+$('add').onclick=()=>$('dlg').showModal();
+$('close').onclick=()=>$('dlg').close();
+$('q').oninput=()=>{cur=null;$('vid').pause();render()};
+function enter(){$('login').hidden=!!me;$('app').hidden=!me;if(!me)return;u={h:[],l:[],s:[]};try{u=JSON.parse(localStorage.getItem('u:'+me[0]))||u}catch(x){}$('q').value='';view='الرئيسية';render()}
+$('sub').onclick=()=>{u.s=flip(u.s,by(cur));keep();watch()};
+$('later').onclick=()=>{u.l=flip(u.l,cur.id);keep();watch()};
+$('chf').onsubmit=e=>{e.preventDefault();const n=$('cn').value.trim();if(!n)return;me=[me[0],n];try{localStorage.setItem('me',JSON.stringify(me))}catch(x){}items.filter(mine).forEach(i=>{i.channel=n;save(i)});$('msg').textContent='تم حفظ اسم القناة: '+n;render()};
+$('login').onsubmit=e=>{e.preventDefault();const a=$('au').value.trim();if(!a)return;me=[a];try{localStorage.setItem('me',JSON.stringify(me))}catch(x){}enter()};
+$('out').onclick=()=>{$('vid').pause();cur=null;me=null;try{localStorage.removeItem('me')}catch(x){}$('login').reset();enter()};
+document.querySelectorAll('.pick input').forEach(input=>{
+  const box=input.parentNode,hint=box.dataset.name;let u=null;
+  const show=()=>{
+    const f=input.files[0];
+    if(u)URL.revokeObjectURL(u);
+    u=f&&f.type.startsWith('image/')?URL.createObjectURL(f):null;
+    box.style.backgroundImage=u?'url("'+u+'")':'';
+    box.classList.toggle('shot',!!u);
+    box.dataset.name=f?f.name:hint;
+  };
+  input.onchange=show;
+  $('f').addEventListener('reset',()=>setTimeout(show));
+});
+try{me=JSON.parse(localStorage.getItem('me'))}catch(x){}
+enter();
+try{
+  const r=indexedDB.open('durus',1);
+  r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});
+  r.onsuccess=()=>{db=r.result;const g=db.transaction('v').objectStore('v').getAll();g.onsuccess=()=>{items=[...items,...g.result.reverse()];if(me)render()}};
+}catch(x){}
+const L=['ar','en','ms','id','tr','fr'];
+const D=`سجّل دخولك لتشاهد وتنشر الدروس.|Sign in to watch and share lessons.|Log masuk untuk menonton dan berkongsi pelajaran.|Masuk untuk menonton dan membagikan pelajaran.|Dersleri izlemek ve paylaşmak için giriş yapın.|Connectez-vous pour regarder et partager des cours.
+اسمك|Your name|Nama anda|Nama Anda|Adınız|Votre nom
+ادخل|Sign in|Masuk|Masuk|Giriş|Entrer
+دخول محلي على هذا الجهاز، بدون كلمة مرور.|Local sign-in on this device, no password.|Log masuk pada peranti ini sahaja, tanpa kata laluan.|Masuk lokal di perangkat ini, tanpa kata sandi.|Yalnızca bu cihazda, şifresiz giriş.|Connexion locale sur cet appareil, sans mot de passe.
+ابحث|Search|Cari|Cari|Ara|Rechercher
+＋ رفع|＋ Upload|＋ Muat naik|＋ Unggah|＋ Yükle|＋ Publier
+خروج|Sign out|Log keluar|Keluar|Çıkış|Déconnexion
+الرئيسية|Home|Laman utama|Beranda|Ana sayfa|Accueil
+اشتراكاتي|Subscriptions|Langganan|Langganan|Abonelikler|Abonnements
+أنت|You|Anda|Anda|Siz|Vous
+اسم قناتك|Channel name|Nama saluran|Nama kanal|Kanal adı|Nom de la chaîne
+احفظ اسم القناة|Save channel name|Simpan nama saluran|Simpan nama kanal|Kanal adını kaydet|Enregistrer
+فيديوهاتي|My videos|Video saya|Video saya|Videolarım|Mes vidéos
+السجل|History|Sejarah|Riwayat|Geçmiş|Historique
+المشاهدة لاحقاً|Watch later|Tonton kemudian|Tonton nanti|Sonra izle|À regarder plus tard
+أعجبني|Liked|Disukai|Disukai|Beğendiklerim|J’aime
+قوائم التشغيل|Playlists|Senarai main|Daftar putar|Oynatma listeleri|Playlists
+شاهد|Watch|Tonton|Tonton|İzle|Regarder
+احذف|Delete|Padam|Hapus|Sil|Supprimer
+تأكيد الحذف|Confirm delete|Sahkan padam|Konfirmasi hapus|Silmeyi onayla|Confirmer
+لا يوجد شيء هنا بعد.|Nothing here yet.|Belum ada apa-apa.|Belum ada apa-apa.|Henüz bir şey yok.|Rien pour le moment.
+التعليقات|Comments|Komen|Komentar|Yorumlar|Commentaires
+أضف تعليقاً|Add a comment|Tambah komen|Tambah komentar|Yorum ekle|Ajouter un commentaire
+نشر|Post|Hantar|Kirim|Gönder|Envoyer
+التالي|Up next|Seterusnya|Berikutnya|Sıradaki|À suivre
+اشترك|Subscribe|Langgan|Langganan|Abone ol|S’abonner
+مشترك ✓|Subscribed ✓|Dilanggan ✓|Berlangganan ✓|Abone ✓|Abonné ✓
+محفوظ للاحقاً ✓|Saved ✓|Disimpan ✓|Disimpan ✓|Kaydedildi ✓|Enregistré ✓
+عنوان الدرس|Lesson title|Tajuk pelajaran|Judul pelajaran|Ders başlığı|Titre du cours
+قائمة التشغيل (اختياري)|Playlist (optional)|Senarai main (pilihan)|Daftar putar (opsional)|Liste (isteğe bağlı)|Playlist (facultatif)
+اضغط أو اسحب الفيديو هنا|Click or drop the video here|Klik atau seret video ke sini|Klik atau seret video ke sini|Videoyu tıklayın veya sürükleyin|Cliquez ou déposez la vidéo
+اضغط أو اسحب الصورة هنا|Click or drop the image here|Klik atau seret gambar ke sini|Klik atau seret gambar ke sini|Resmi tıklayın veya sürükleyin|Cliquez ou déposez l’image
+انشر الدرس|Publish|Terbitkan|Terbitkan|Yayınla|Publier
+إلغاء|Cancel|Batal|Batal|İptal|Annuler
+مشاهدة|views|tontonan|tayangan|görüntüleme|vues
+فيديو|videos|video|video|video|vidéos
+إعجاب|Like|Suka|Suka|Beğen|J’aime
+أعجبك|Liked|Disukai|Disukai|Beğendin|Aimé`.split('\n').map(x=>x.split('|'));
+let lang='ar';try{lang=localStorage.getItem('lang')||'ar'}catch(x){}
+['العربية','English','Bahasa Melayu','Bahasa Indonesia','Türkçe','Français'].forEach((n,k)=>$('lang').add(new Option(n,L[k])));
+function T(v){
+  const k=L.indexOf(lang);if(k<1)return v;
+  const hit=D.find(x=>x[0]===v.trim());if(hit)return hit[k];
+  return /مشاهدة|إعجاب|أعجبك/.test(v)?D.slice(-4).reduce((o,x)=>o.replace(x[0],x[k]),v):v;
+}
+function translate(){
+  const w=document.createTreeWalker(document.querySelector('main'),4);
+  for(let n;n=w.nextNode();){
+    if(n.parentElement.closest('strong,.cm,#now,#next,#lang'))continue;
+    if(n._set!==n.nodeValue)n._o=n.nodeValue;
+    n._set=T(n._o);if(n.nodeValue!==n._set)n.nodeValue=n._set;
+  }
+  document.querySelectorAll('[placeholder],[data-name]').forEach(e=>['placeholder','data-name'].forEach(a=>{
+    if(!e.hasAttribute(a))return;const c=e.getAttribute(a);e._m=e._m||{};
+    const m=e._m[a]&&e._m[a].set===c?e._m[a]:(e._m[a]={o:c});m.set=T(m.o);if(c!==m.set)e.setAttribute(a,m.set);
+  }));
+}
+function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('lang').value=lang;translate()}
+$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('lang',lang)}catch(x){}setLang()};
+new MutationObserver(translate).observe(document.querySelector('main'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-name']});
+setLang();
+</script>
+</body>
+</html>
